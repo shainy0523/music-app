@@ -28,6 +28,7 @@ import { usePlayerStore } from "../src/stores/player.store";
 import { useThemeStore } from "../src/stores/theme.store";
 import Artwork from "../src/components/common/Artwork";
 import { useSeekBar } from "../src/hooks/useSeekBar";
+import { isExpoGo } from "../src/utils/environment";
 
 const formatTime = (seconds: number) => {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -172,6 +173,19 @@ export default function PlayerScreen() {
               }}
             >
               Music from Free To Use · freetouse.com/music
+            </Text>
+          )}
+
+          {isExpoGo && (
+            <Text
+              style={{
+                color: colors.textSecondary,
+                fontSize: 11,
+                marginTop: 6,
+              }}
+            >
+              Expo Go stops music when the screen locks. Install the APK build
+              to play in the background.
             </Text>
           )}
 
