@@ -10,13 +10,23 @@ import {
 
 import { Colors } from "@/src/theme/color";
 import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useThemeStore } from "../../src/stores/theme.store";
 
 import MiniPlayer from "../../src/components/player/MiniPlayer";
 
+// Height of the icons and labels, without the phone's bottom navigation space.
+const TAB_BAR_CONTENT_HEIGHT = 57;
+
 export default function TabLayout() {
   const theme = useThemeStore((state) => state.theme);
   const colors = Colors[theme];
+
+  // The app draws edge to edge, so the phone's own navigation buttons (the
+  // 3-button bar, unlike gesture navigation) sit on top of the screen's bottom
+  // edge. Keep the tab bar above them by adding that space to its height.
+  const insets = useSafeAreaInsets();
+  const bottomSpace = Math.max(insets.bottom, 8);
 
   return (
     <Tabs
@@ -35,9 +45,9 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: colors.tabBar,
           borderTopColor: colors.border,
-          height: 65,
+          height: TAB_BAR_CONTENT_HEIGHT + bottomSpace,
           paddingTop: 8,
-          paddingBottom: 8,
+          paddingBottom: bottomSpace,
         },
 
         tabBarLabelStyle: {
